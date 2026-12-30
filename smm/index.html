@@ -70,7 +70,9 @@ const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));return true}ca
 const STEPS=[['wrote','✉️','Написано'],['replied','💬','Відповіли'],['client','🤝','Клієнт']],LABEL={...Object.fromEntries(STEPS.map(([k,,t])=>[k,t])),deleted:'Видалено',new:'Повернуто'};
 const ME='smm-leads-me';let me={};
 // Мітки в текстах: {NAME}, {EXP} і {жіноча форма|чоловіча форма}.
-const fill=t=>{if(!t)return t;const en=!/[а-яіїєґ]{3}/i.test(t.replace(/\{[^{}]*\}/g,'')),exp=((en?me.expEn:me.exp)||'').trim();
+// Досвід беремо з даних логіна: за нішею клієнта, як у нашому config.json.
+const proof=l=>{const p=l&&D?.me?.name===me.name&&D?.me?.proofs?.find(([re])=>new RegExp(re,'i').test(l.name+' '+(l.need||'')));return p?`Уже працювала ${/^ст/.test(p[1])?"зі":"з"} ${p[1]}.`:''};
+const fill=(t,l)=>{if(!t)return t;const en=!/[а-яіїєґ]{3}/i.test(t.replace(/\{[^{}]*\}/g,'')),exp=((en?me.expEn:me.exp)||(en?'':proof(l))).trim();
 return t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,f,m)=>me.male?m:f).replaceAll('{NAME}',()=>(en&&me.nameEn)||me.name||(en?'{your name}':'{ваше ім\'я}')).replace(/ ?\{EXP\}/g,()=>exp?' '+exp.replace(/([^.!?])$/,'$1.'):'').trim()};
 const state=l=>mem[l.url]?.state||'new';
 const mark=(l,next)=>{const m=mem[l.url]||{log:[]};mem[l.url]={...m,state:next,log:[...m.log,[next,new Date().toISOString()]],lead:next==='new'&&!m.note&&!l.own?undefined:l};save();redraw()};
@@ -98,13 +100,14 @@ const old=btn.textContent;btn.textContent=ok?'Скопійовано':'Не вд
 const dark=matchMedia('(prefers-color-scheme:dark)');
 function embedUrl(url){let m=/^https:\/\/t\.me\/(\w+\/\d+)$/.exec(url);if(m)return `https://t.me/${m[1]}?embed=1${dark.matches?'&dark=1':''}`;
 m=/^https:\/\/(?:www\.)?threads\.(?:com|net)\/(@[\w.]+\/post\/[\w-]+)\/?(?:\?.*)?$/.exec(url);return m?`https://www.threads.com/${m[1]}/embed/${dark.matches?'?theme=dark':''}`:''}
+function post(l){if(!embedUrl(l.url))return null;const d=el('details',{},el('summary',{textContent:'Показати допис'}));d.ontoggle=()=>{if(d.open&&!d.querySelector('iframe'))d.append(embed(l))};return d}
 function embed(l){const src=embedUrl(l.url);if(!src)return null;const f=el('iframe',{title:'Допис: '+l.name,loading:'lazy',className:'post',referrerPolicy:'no-referrer'});
 f.setAttribute('sandbox','allow-scripts allow-same-origin allow-popups allow-popups-to-escape-sandbox');f.src=src;return f}
 addEventListener('message',e=>{if(!/^https:\/\/(?:t\.me|www\.threads\.(?:com|net))$/.test(e.origin))return;
 const f=[...document.querySelectorAll('iframe.post')].find(x=>x.contentWindow===e.source);if(!f)return;
 let n=e.data;if(typeof n==='string'&&n[0]==='{')try{n=JSON.parse(n)}catch{return}n=Number(n?.event==='resize'?n.height:n);if(n>40&&n<4000)f.style.height=Math.ceil(n)+'px'});
 function card(l){const c=el('article',{className:'card'}),m=mem[l.url],now=state(l);
-const b=el('button',{textContent:'📋 Копіювати текст'});b.onclick=()=>copy(fill(l.msg),b);
+const b=el('button',{textContent:'📋 Копіювати текст'});b.onclick=()=>copy(fill(l.msg,l),b);
 const steps=STEPS.map(([k,icon,t])=>{const x=el('button',{textContent:`${icon} ${t}`,className:'step',ariaPressed:String(now===k)});x.onclick=()=>mark(l,now===k?'new':k);return x});
 const del=el('button',{textContent:now==='deleted'?'↩️ Повернути':'🗑️ Видалити'});del.onclick=()=>mark(l,now==='deleted'?'new':'deleted');
 const note=el('textarea',{rows:2,value:m?.note||'',placeholder:'Нотатка: про що домовились, ціна, коли нагадати',ariaLabel:'Нотатка'});
@@ -112,8 +115,8 @@ note.onchange=()=>{mem[l.url]={log:[],state:'new',...mem[l.url],note:note.value.
 c.append(...[el('h3',{},link(l.url,l.name),fresh(l)&&now==='new'?el('span',{className:'new',textContent:'нове'}):null),
 el('p',{className:'mute',textContent:[(l.type?(l.type==='order'?'Замовлення · ':'Вакансія · '):'')+l.source,l.city,day(l.published)].filter(Boolean).join(' · ')}),
 waiting(l)?el('p',{className:'wait',textContent:'⏰ Минуло понад 3 дні без відповіді. Можна один раз нагадати.'}):null,
-embed(l)||(l.need?el('p',{textContent:l.need}):null),l.why?el('p',{className:'why',textContent:fill(l.why)}):null,l.note?el('p',{className:'mute',textContent:fill(l.note)}):null,
-l.msg&&now!=='deleted'?el('div',{className:'msg',textContent:fill(l.msg)}):null,
+l.need?el('p',{textContent:l.need}):null,post(l),l.why?el('p',{className:'why',textContent:fill(l.why)}):null,l.note?el('p',{className:'mute',textContent:fill(l.note)}):null,
+l.msg&&now!=='deleted'?el('div',{className:'msg',textContent:fill(l.msg,l)}):null,
 el('div',{className:'row'},l.msg&&now!=='deleted'?b:null,l.contact&&l.contact!==l.url?link(l.contact,/instagram/.test(l.contact)?'Написати в Instagram':'Написати в Telegram'):null,l.adUrl?link(l.adUrl,l.source==='Щойно відкрилися'?'Читати новину':'Подивитися рекламу'):null),
 el('div',{className:'row steps'},...(now==='deleted'?[]:steps),del),
 m?.log.length?el('p',{className:'mute',textContent:m.log.map(([k,at])=>`${LABEL[k]} ${day(at)}`).join(' → ')}):null,
@@ -191,12 +194,12 @@ const text=t=>new TextEncoder().encode(t),ask=async(key,box)=>JSON.parse(new Tex
 async function decrypt(box,{login,password}){const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',text('smm-leads:'+login)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24),mine=box.members[id];if(!mine)throw 'login';
 const base=await crypto.subtle.importKey('raw',text(password),'PBKDF2',false,['deriveKey']);
 const own=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(mine.salt),iterations:box.iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
-const {key,until:last,days}=await ask(own,mine);let until=last;
+const {key,until:last,days,me:owner}=await ask(own,mine);let until=last;
 if(days){let starts={};try{starts=JSON.parse(localStorage.getItem(STARTS)||'{}')}catch{}
 if(!starts[id]){starts[id]=new Date().toISOString();localStorage.setItem(STARTS,JSON.stringify(starts))}
 until=new Date(Math.min(Date.parse(last),Date.parse(starts[id])+days*864e5)).toISOString()}
 if(until&&Date.parse(until)<Date.now())throw 'ended';
-return {...await ask(await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']),box),until}}
+return {...await ask(await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']),box),until,me:owner}}
 const ENDED='Термін доступу завершився. Щоб оформити підписку, зверніться до адміністратора.',WRONG='Неправильний логін або пароль. Перевірте, чи немає зайвих символів, і спробуйте ще раз.',GONE='Доступ завершився або змінився. Увійдіть ще раз або зверніться до адміністратора.';
 const FIELDS={login:'Введіть логін',password:'Введіть пароль'};
 function invalid(id,hint=''){$(id).setAttribute('aria-invalid','true');$(id+'-hint').textContent=hint}
@@ -219,7 +222,7 @@ if(!typed||e==='ended'||fixed.login===pass.login&&fixed.password===pass.password
 if(e==='login'){fail(`Логіна «${pass.login}» немає. Перевірте кожну літеру.`,['login']);$('login').focus()}
 else if(e?.name==='OperationError'){fail(`Логін правильний, а пароль ні. Введено символів: ${pass.password.length}.`,['password']);$('password').focus();$('password').select()}
 else fail('Браузер не зміг відкрити список. Спробуйте в Chrome або Safari. Помилка: '+(e?.name||e))}else fail(GONE);return}
-if(!typed&&!saved())return;const first=!D&&!me.name;if(typed){forget();($('remember').checked?localStorage:sessionStorage).setItem(PASS,JSON.stringify(pass))}$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid);locked(false);D=data;
+if(!typed&&!saved())return;if(me.given||!me.name&&data.me)me=data.me?{...data.me,given:true}:{};const first=!D&&!me.name;if(typed){forget();($('remember').checked?localStorage:sessionStorage).setItem(PASS,JSON.stringify(pass))}$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid);locked(false);D=data;
 const urls=new Set(D.leads.map(l=>l.url));Object.values(mem).forEach(m=>{if(m.lead&&!urls.has(m.lead.url))D.leads.push(m.lead)});
 if(first)tab='me';if(!/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName)||first)redraw()}
 $('eye').onclick=()=>{const shown=$('password').type==='text';$('password').type=shown?'password':'text';$('eye').textContent=shown?'Показати':'Сховати';$('eye').setAttribute('aria-pressed',String(!shown))};
