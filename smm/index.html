@@ -34,8 +34,10 @@ td,th{text-align:left;padding:7px 8px;border-bottom:1px solid var(--line)}.wrap{
 @media(max-width:400px){#lock{padding:28px 20px 22px}}[hidden]{display:none!important}
 .about label{display:block;margin:0 0 12px}.about label span{display:block;font-size:14px;color:var(--mute);margin-bottom:4px}.steps{margin-top:10px}.step[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:var(--bg);font-weight:600}.wait{color:var(--acc);font-weight:600}
 textarea{font:inherit;font-size:15px;width:100%;margin-top:10px;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
-@media(max-width:600px){nav{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button{flex:none}}
+@media(max-width:600px){nav,.filters .row{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}nav button,.filters .row button{flex:none}.filters{grid-template-columns:minmax(0,1fr)}}
 #promo{display:none}
+#pick{margin-top:14px}#pick[hidden]{display:none}#pick label{display:block;font-size:14px;color:var(--mute)}#pick select,#pick input{display:block;width:100%;height:44px;margin:4px 0 10px;padding:0 12px;font:inherit;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--ink)}
+.filters{display:grid;gap:8px;margin:10px 0}.filters .row{gap:6px}.filters .row>span{font-size:14px;color:var(--mute);margin-right:4px}.more{display:block;margin:16px auto}
 @media(max-width:999px){main{position:relative}#out{position:absolute;top:26px;right:16px;padding:6px 10px;font-size:14px;color:var(--mute)}}
 @media(max-width:999px){#side{display:contents}}
 @media(min-width:1000px){
@@ -51,12 +53,31 @@ body:not(.locked) main{max-width:1480px;display:grid;grid-template-columns:250px
 #error,#view{grid-column:2}#side{grid-row:1/span 2}#error:empty{display:none}#error{margin:28px 0 0}#view{padding-top:28px}#view>div>p:first-child{margin-top:0;max-width:70ch}#view .about{max-width:560px}}
 @media(min-width:1240px){.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 16px}.cards>:not(.card),.cards>.wide{grid-column:1/-1}.cards>.card:not(.wide){display:flex;flex-direction:column;align-items:stretch}.cards>.card>.steps{margin-top:auto;padding-top:10px}.cards>.card>button{align-self:flex-start}}
 #review{display:inline-block;margin-top:14px;font-size:15px}.locked #review{display:none}.post{display:block;width:100%;max-width:560px;height:220px;border:0;border-radius:16px;margin:12px 0;color-scheme:normal}.links{gap:8px;margin-top:12px}.links a{display:inline-flex;align-items:center;min-height:42px;padding:0 14px;border:1px solid var(--line);border-radius:10px;text-decoration:none;font-weight:600;font-size:15px}.links a:hover{border-color:var(--acc)}</style></head><body><main>
-<section id="promo"><svg class="radar" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36c9 7 25 5 25-4 0-10-21-7-21-16.5C13 8 21 6.5 27 8.5" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="37.5" cy="12" r="5.8" fill="#ff9a6b"/></svg><h2>Клієнти, які вже шукають SMM</h2><ul><li>Свіжі заявки з Threads, Telegram, бірж і сайтів вакансій</li><li>Готова чернетка повідомлення до кожної заявки</li><li>Позначки, кому написано і хто відповів</li></ul></section>
-<aside id="side"><header id="top"><a class="brand" href="../"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36c9 7 25 5 25-4 0-10-21-7-21-16.5C13 8 21 6.5 27 8.5" fill="none" stroke="var(--acc)" stroke-width="6.5" stroke-linecap="round"/><circle cx="37.5" cy="12" r="5.8" fill="var(--dot)"/></svg><span>Shukario</span><span class="tag">SMM</span></a><h1 style="margin-top:18px">Клієнти для SMM</h1><p class="mute" id="sub"></p></header><nav role="tablist" id="tabs"></nav><a id="review" href="https://t.me/rostyslav_kuzmych?text=%D0%92%D1%96%D0%B4%D0%B3%D1%83%D0%BA%20%D0%BF%D1%80%D0%BE%20Shukario%0A%D0%9E%D1%86%D1%96%D0%BD%D0%BA%D0%B0%20%D0%B2%D1%96%D0%B4%201%20%D0%B4%D0%BE%205%3A%20%0A%D0%A9%D0%BE%20%D1%81%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%3A%20%0A%D0%A7%D0%BE%D0%B3%D0%BE%20%D0%B1%D1%80%D0%B0%D0%BA%D1%83%D1%94%3A%20%0A%D0%AF%D0%BA%20%D0%BF%D1%96%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8%20(%D1%96%D0%BC%CA%BC%D1%8F%2C%20Instagram)%3A%20%0A%D0%9C%D0%BE%D0%B6%D0%BD%D0%B0%20%D0%BE%D0%BF%D1%83%D0%B1%D0%BB%D1%96%D0%BA%D1%83%D0%B2%D0%B0%D1%82%D0%B8%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D1%96%3A%20%D1%82%D0%B0%D0%BA%20%2F%20%D0%BD%D1%96" target="_blank" rel="noopener noreferrer">Залишити відгук</a><button id="out" hidden>Вийти</button></aside>
+<section id="promo"><svg class="radar" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36c9 7 25 5 25-4 0-10-21-7-21-16.5C13 8 21 6.5 27 8.5" fill="none" stroke="currentColor" stroke-width="6.5" stroke-linecap="round"/><circle cx="37.5" cy="12" r="5.8" fill="#ff9a6b"/></svg><h2>Хтось уже шукає саме вас</h2><ul><li>Свіжі заявки з Threads, Telegram, бірж і сайтів вакансій</li><li>Готова чернетка повідомлення до кожної заявки</li><li>Позначки, кому написано і хто відповів</li></ul></section>
+<aside id="side"><header id="top"><a class="brand" href="../"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36c9 7 25 5 25-4 0-10-21-7-21-16.5C13 8 21 6.5 27 8.5" fill="none" stroke="var(--acc)" stroke-width="6.5" stroke-linecap="round"/><circle cx="37.5" cy="12" r="5.8" fill="var(--dot)"/></svg><span>Shukario</span><span class="tag" id="tag">SMM</span></a><h1 style="margin-top:18px" id="head">Клієнти для SMM</h1><p class="mute" id="sub"></p><div id="pick" hidden><label id="dirs">Напрям<select id="dir"></select></label><label>Пошук<input id="find" type="search" placeholder="Наприклад, монтаж" autocomplete="off" enterkeyhint="search"></label></div></header><nav role="tablist" id="tabs"></nav><a id="review" href="https://t.me/rostyslav_kuzmych?text=%D0%92%D1%96%D0%B4%D0%B3%D1%83%D0%BA%20%D0%BF%D1%80%D0%BE%20Shukario%0A%D0%9E%D1%86%D1%96%D0%BD%D0%BA%D0%B0%20%D0%B2%D1%96%D0%B4%201%20%D0%B4%D0%BE%205%3A%20%0A%D0%A9%D0%BE%20%D1%81%D0%BF%D0%BE%D0%B4%D0%BE%D0%B1%D0%B0%D0%BB%D0%BE%D1%81%D1%8C%3A%20%0A%D0%A7%D0%BE%D0%B3%D0%BE%20%D0%B1%D1%80%D0%B0%D0%BA%D1%83%D1%94%3A%20%0A%D0%AF%D0%BA%20%D0%BF%D1%96%D0%B4%D0%BF%D0%B8%D1%81%D0%B0%D1%82%D0%B8%20(%D1%96%D0%BC%CA%BC%D1%8F%2C%20Instagram)%3A%20%0A%D0%9C%D0%BE%D0%B6%D0%BD%D0%B0%20%D0%BE%D0%BF%D1%83%D0%B1%D0%BB%D1%96%D0%BA%D1%83%D0%B2%D0%B0%D1%82%D0%B8%20%D0%BD%D0%B0%20%D1%81%D0%B0%D0%B9%D1%82%D1%96%3A%20%D1%82%D0%B0%D0%BA%20%2F%20%D0%BD%D1%96" target="_blank" rel="noopener noreferrer">Залишити відгук</a><button id="out" hidden>Вийти</button></aside>
 <section id="lock" hidden><div class="brand"><svg class="mark" viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36c9 7 25 5 25-4 0-10-21-7-21-16.5C13 8 21 6.5 27 8.5" fill="none" stroke="var(--acc)" stroke-width="6.5" stroke-linecap="round"/><circle cx="37.5" cy="12" r="5.8" fill="var(--dot)"/></svg><span><span>Shukario</span><span class="tag">SMM</span></span></div><h1>Увійдіть, щоб побачити свіжі заявки</h1><form novalidate><div class="field"><label for="login">Логін</label><input id="login" name="login" autocomplete="username" autocapitalize="none" spellcheck="false" aria-describedby="login-hint" required><p class="hint" id="login-hint"></p></div><div class="field"><label for="password">Пароль</label><div class="pass"><input id="password" name="password" type="password" autocomplete="current-password" autocapitalize="none" spellcheck="false" aria-describedby="password-hint" required><button type="button" id="eye" aria-pressed="false">Показати</button></div><p class="hint" id="password-hint"></p></div><label class="remember"><input type="checkbox" id="remember" checked>Запам'ятати мене</label><button id="enter">Увійти</button></form><p class="mute">Немає логіна або потрібна допомога? Адміністратор у Telegram: <a href="https://t.me/rostyslav_kuzmych" target="_blank" rel="noopener noreferrer">@rostyslav_kuzmych</a></p><p class="mute small">Пароль перевіряється у вашому браузері й нікуди не надсилається.</p></section><p id="error" role="alert"></p>
 <div id="view"></div>
 </main><script>
 let D=null,sets={},TABS=[],tab="ua";
+// Напрям, ринок, вид роботи й пошук діють разом. Напрям і ринок пам'ятає браузер.
+const DIR='smm-leads-direction',MARKET='smm-leads-market',ALL='all',STEP=40;let dir='smm',market='',term='',query='',limit=STEP;
+const remember=(k,v)=>{try{localStorage.setItem(k,v)}catch{}};
+const MARKETS=[['','Усі'],['ua','Лише українські'],['world','Іноземні']],TERMS=[['','Будь-яка робота'],['project','Разовий проєкт'],['ongoing','Постійна робота'],['job','Вакансія'],['none','Вид не вказано']],TERM={project:'Разовий проєкт',ongoing:'Постійна робота',job:'Вакансія'};
+const dirInfo=()=>D.directions.find(d=>d.id===dir)||{id:ALL,name:'Усі напрями',title:'Усі заявки',cold:true};
+// Записи, збережені до появи напрямів, належать SMM.
+const idsOf=l=>l.by?Object.keys(l.by):['smm'];
+const inDir=l=>dir===ALL||idsOf(l).includes(dir);
+const marketOf=l=>l.market||(l.lang==='en'?'world':'ua'),termOf=l=>l.term===undefined?(l.type==='job'?'job':null):l.term;
+function view(l){const ids=idsOf(l),id=ids.includes(dir)?dir:D.directions.map(d=>d.id).find(x=>ids.includes(x))||ids[0],own=l.by?.[id]||{},v={...l,...own,raw:l};
+if(!v.msg&&v.tpl){const t=D.directions.find(d=>d.id===id)?.messages?.[v.tpl],n=l.name.length>80?l.name.slice(0,80).replace(/\s+\S*$/,'')+'…':l.name;v.msg=t&&t.replace('{TITLE}',()=>n.replace(/[{}|]/g,' '))}return v}
+/*search*/
+const norm=t=>String(t||'').toLowerCase().replace(/[ʼ’'`]/g,'').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const ENDINGS=/(?:ами|ями|ові|еві|єві|ого|ому|ими|іми|ій|ий|им|их|ої|ою|ею|єю|ів|їв|ам|ям|ах|ях|ом|ем|єм|а|я|у|ю|і|ї|и|е|є|о|ь|й|(?<=[a-z]{3})s)$/u;
+// Відкидаємо закінчення й порівнюємо початки слів. До слів із трьох і менше букв дозволяємо додати лише закінчення.
+const stem=w=>{const s=w.replace(ENDINGS,'');return s.length>=4?s:w};
+const finder=q=>{const tests=norm(q).split(' ').filter(Boolean).map(stem).map(s=>new RegExp('(?:^| )'+s+(s.length<4?ENDINGS.source.slice(0,-1)+'?(?= |$)':''),'u'));return text=>tests.every(t=>t.test(text))};
+/*end*/
+const indexed=new WeakMap(),textOf=l=>{if(!indexed.has(l))indexed.set(l,norm([l.name,l.need,l.source,l.city,...Object.values(l.by||{}).flatMap(o=>[o.name,o.need])].join(' ')));return indexed.get(l)};
 const KEY='smm-leads-progress';let mem={},moved=false;
 // Позначки зі старої адреси приходять у #move=. Те, що вже є тут, не перезаписуємо.
 async function receive(){const h=location.hash;if(!h.startsWith('#move='))return;
@@ -65,17 +86,19 @@ const data=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(ne
 const here=JSON.parse(localStorage.getItem(KEY)||'{}');localStorage.setItem(KEY,JSON.stringify({...JSON.parse(data[KEY]||'{}'),...here}));
 ['smm-leads-me','smm-leads-sources','smm-leads-words','smm-leads-starts'].forEach(k=>{if(data[k]&&!localStorage.getItem(k))localStorage.setItem(k,data[k])});moved=true;history.replaceState(null,'',location.pathname)}
 catch{$('error').textContent='Не вдалося перенести позначки зі старої адреси. Там вони збереглися.'}}
-function restore(){try{mem=JSON.parse(localStorage.getItem(KEY)||'{}');me=JSON.parse(localStorage.getItem(ME)||'{}');picked=new Set(JSON.parse(localStorage.getItem(PICK)||'[]'))}catch{}}
+// Кожен напрям має свою адресу: /smm/, /design/. Назви потрібні ще до входу.
+const NAMES={"smm":"SMM","design":"Дизайн","web":"Сайти й боти","video":"Відео","marketing":"Маркетинг","texts":"Тексти","translate":"Переклади","sales":"Продажі","assist":"Асистенти","finance":"Фінанси й право","jobs-ua":"Вакансії","jobs-world":"За кордоном","other":"Інше","all":"Усі напрями"},inPath=()=>{const x=location.pathname.split('/').filter(Boolean).pop();return NAMES[x]?x:''};
+function restore(){try{dir=inPath()||localStorage.getItem(DIR)||dir;market=MARKETS.some(m=>m[0]===localStorage.getItem(MARKET))?localStorage.getItem(MARKET):'';mem=JSON.parse(localStorage.getItem(KEY)||'{}');me=JSON.parse(localStorage.getItem(ME)||'{}');picked=new Set(JSON.parse(localStorage.getItem(PICK)||'[]'))}catch{}}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(mem));return true}catch{$('error').textContent='Не вдалося зберегти позначку в браузері.';return false}};
 const STEPS=[['wrote','✉️','Написано'],['replied','💬','Відповіли'],['client','🤝','Клієнт']],LABEL={...Object.fromEntries(STEPS.map(([k,,t])=>[k,t])),deleted:'Видалено',new:'Повернуто'};
 const ME='smm-leads-me';let me={};
 // Мітки в текстах: {NAME}, {EXP} і {жіноча форма|чоловіча форма}.
 // Досвід беремо з даних логіна: за нішею клієнта, як у нашому config.json.
-const proof=l=>{const p=l&&D?.me?.name===me.name&&D?.me?.proofs?.find(([re])=>new RegExp(re,'i').test(l.name+' '+(l.need||'')));return p?`Уже працювала ${/^ст/.test(p[1])?"зі":"з"} ${p[1]}.`:''};
+const proof=l=>{const p=l&&idsOf(l).includes('smm')&&D?.me?.name===me.name&&D?.me?.proofs?.find(([re])=>new RegExp(re,'i').test(l.name+' '+(l.need||'')));return p?`Уже працювала ${/^ст/.test(p[1])?"зі":"з"} ${p[1]}.`:''};
 const fill=(t,l)=>{if(!t)return t;const en=!/[а-яіїєґ]{3}/i.test(t.replace(/\{[^{}]*\}/g,'')),exp=((en?me.expEn:me.exp)||(en?'':proof(l))).trim();
 return t.replace(/\{([^{}|]*)\|([^{}|]*)\}/g,(_,f,m)=>me.male?m:f).replaceAll('{NAME}',()=>(en&&me.nameEn)||me.name||(en?'{your name}':'{ваше ім\'я}')).replace(/ ?\{EXP\}/g,()=>exp?' '+exp.replace(/([^.!?])$/,'$1.'):'').trim()};
 const state=l=>mem[l.url]?.state||'new';
-const mark=(l,next)=>{const m=mem[l.url]||{log:[]};mem[l.url]={...m,state:next,log:[...m.log,[next,new Date().toISOString()]],lead:next==='new'&&!m.note&&!l.own?undefined:l};save();redraw()};
+const mark=(l,next)=>{const m=mem[l.url]||{log:[]};mem[l.url]={...m,state:next,log:[...m.log,[next,new Date().toISOString()]],lead:next==='new'&&!m.note&&!l.own?undefined:l.raw||l};save();redraw()};
 const waiting=l=>{const m=mem[l.url];return m?.state==='wrote'&&Date.now()-Date.parse(m.log.at(-1)[1])>3*864e5};
 const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(k=>k!=null));return n};
 const link=(url,text)=>/^https:\/\//.test(url)?el('a',{href:url,target:'_blank',rel:'noopener noreferrer',textContent:text}):el('span',{textContent:text});
@@ -91,8 +114,11 @@ if(/неповна|part-time|гнучк|віддален/i.test(`${l.name} ${l.n
 if(/(?<!не)повна зайнятість|соцпакет|в офісі|разове/i.test(text))n-=14;
 return n-days*2-(days<2?0:days<5?100:200)};
 const TOP=5;
-const of=f=>D.leads.filter(l=>state(l)==='new'&&f(l)).sort((a,b)=>score(b)-score(a));
-const split=()=>({mine:D.leads.filter(l=>['wrote','replied','client'].includes(state(l))),gone:D.leads.filter(l=>state(l)==='deleted'),ua:of(l=>l.kind==='hot'&&l.lang!=='en'),en:of(l=>l.kind==='hot'&&l.lang==='en'),cold:of(l=>l.kind==='cold')});
+const byScore=a=>a.map(l=>[score(l),l]).sort((a,b)=>b[0]-a[0]).map(x=>x[1]);
+const isEn=l=>Boolean(l.lang)&&!['uk','ru'].includes(l.lang);
+function split(){const found=finder(query),here=D.leads.filter(l=>inDir(l)&&found(textOf(l))),fits=l=>(!market||marketOf(l)===market)&&(l.kind==='cold'||!term||(termOf(l)||'none')===term);
+const fresh=here.filter(l=>state(l)==='new'&&fits(l)).map(view),is=(...k)=>here.filter(l=>k.includes(state(l))).map(view);
+return {mine:is('wrote','replied','client'),gone:is('deleted'),ua:byScore(fresh.filter(l=>l.kind==='hot'&&!isEn(l))),en:byScore(fresh.filter(l=>l.kind==='hot'&&isEn(l))),cold:byScore(fresh.filter(l=>l.kind==='cold'))}}
 async function copy(text,btn){let ok=true;try{await navigator.clipboard.writeText(text)}catch{const t=el('textarea',{value:text});document.body.append(t);t.select();ok=document.execCommand('copy');t.remove()}
 const old=btn.textContent;btn.textContent=ok?'Скопійовано':'Не вдалося, виділіть текст';setTimeout(()=>btn.textContent=old,1500)}
 // Дописи Telegram і Threads показуємо їхнім офіційним вбудовуванням: завжди чинний текст, автор і посилання.
@@ -111,9 +137,9 @@ const b=el('button',{textContent:'📋 Копіювати текст'});b.onclic
 const steps=STEPS.map(([k,icon,t])=>{const x=el('button',{textContent:`${icon} ${t}`,className:'step',ariaPressed:String(now===k)});x.onclick=()=>mark(l,now===k?'new':k);return x});
 const del=el('button',{textContent:now==='deleted'?'↩️ Повернути':'🗑️ Видалити'});del.onclick=()=>mark(l,now==='deleted'?'new':'deleted');
 const note=el('textarea',{rows:2,value:m?.note||'',placeholder:'Нотатка: про що домовились, ціна, коли нагадати',ariaLabel:'Нотатка'});
-note.onchange=()=>{mem[l.url]={log:[],state:'new',...mem[l.url],note:note.value.trim(),lead:l};save()};
+note.onchange=()=>{mem[l.url]={log:[],state:'new',...mem[l.url],note:note.value.trim(),lead:l.raw||l};save()};
 c.append(...[el('h3',{},link(l.url,l.name),fresh(l)&&now==='new'?el('span',{className:'new',textContent:'нове'}):null),
-el('p',{className:'mute',textContent:[(l.type?(l.type==='order'?'Замовлення · ':'Вакансія · '):'')+l.source,l.city,day(l.published)].filter(Boolean).join(' · ')}),
+el('p',{className:'mute',textContent:[(l.kind==='cold'?'':termOf(l)?TERM[termOf(l)]+' · ':l.type==='order'?'Замовлення · ':'')+l.source,l.also&&'є також: '+l.also.join(', '),l.budget,l.city,day(l.published)].filter(Boolean).join(' · ')}),
 waiting(l)?el('p',{className:'wait',textContent:'⏰ Минуло понад 3 дні без відповіді. Можна один раз нагадати.'}):null,
 l.need?el('p',{textContent:l.need}):null,post(l),l.why?el('p',{className:'why',textContent:fill(l.why)}):null,l.note?el('p',{className:'mute',textContent:fill(l.note)}):null,
 l.msg&&now!=='deleted'?el('div',{className:'msg',textContent:fill(l.msg,l)}):null,
@@ -134,26 +160,30 @@ D.leads.push(l);mem[l.url]={state:'new',log:[],lead:l};save();redraw()};
 box.append(form,err);return box}
 const mine=()=>{const v=el('div',{className:'cards'},el('p',{textContent:'Усі, кому вже писали. Нотатки й позначки зберігаються лише в цьому браузері.'}));
 [['⏰ Варто нагадати',waiting],['🤝 Клієнти',l=>state(l)==='client'],['💬 Відповіли',l=>state(l)==='replied'],['✉️ Написано, чекаємо',l=>state(l)==='wrote'&&!waiting(l)]].forEach(([h,f])=>{
-const items=D.leads.filter(f);if(items.length)v.append(el('h2',{textContent:`${h} (${items.length})`}),...items.map(card))});
+const items=sets.mine.filter(f);if(items.length)v.append(el('h2',{textContent:`${h} (${items.length})`}),...items.map(card))});
 if(v.children.length===1)v.append(el('p',{textContent:'Поки порожньо. Натисніть «Написано» на картці, і клієнт з\'явиться тут.'}));return v};
-const trash=()=>el('div',{className:'cards'},el('p',{textContent:'Видалені можна повернути.'}),...D.leads.filter(l=>state(l)==='deleted').map(card));
+const more=total=>{if(total<=limit)return null;const b=el('button',{className:'more',textContent:`Показати ще (${total-limit})`});b.onclick=()=>{limit+=STEP;show(tab,true)};return b};
+const trash=()=>el('div',{className:'cards'},el('p',{textContent:'Видалені можна повернути.'}),...sets.gone.slice(0,limit).map(card),more(sets.gone.length));
 const place=l=>{const s=l.source;if(/@workua/.test(s))return 'Work.ua';if(/@robotaua|@robota_/.test(s))return 'robota.ua';if(/^Telegram/.test(s))return 'Telegram';
 if(s==='Threads')return s;if(l.kind==='cold')return /instagram\.com/.test(l.url)?'Instagram':'Новини';return s};
 const places=l=>[...new Set([place(l),/instagram\.com/.test(l.contact||'')&&'Instagram',/t\.me/.test(l.contact||'')&&'Telegram'].filter(Boolean))];
 const PICK='smm-leads-sources',FIRST=['Instagram','Threads','Telegram','Work.ua','robota.ua','OLX'];
 let picked=new Set();
+const choice=(label,options,now,set)=>el('div',{className:'row',role:'group',ariaLabel:label},...options.map(([k,t])=>{const b=el('button',{textContent:t,className:'step chip',ariaPressed:String(now===k)});b.onclick=()=>{set(k);limit=STEP;redraw()};return b}));
+const marketRow=()=>choice('Ринок',MARKETS,market,k=>{market=k;remember(MARKET,k)}),termRow=()=>choice('Вид роботи',TERMS,term,k=>term=k);
 function filters(items){const n={};items.forEach(l=>places(l).forEach(k=>n[k]=(n[k]||0)+1));const rank=k=>(FIRST.indexOf(k)+1)||99;
 const names=[...new Set([...Object.keys(n),...FIRST.slice(0,3)])].sort((a,b)=>rank(a)-rank(b)||(n[b]||0)-(n[a]||0));
 const chip=(text,on,go)=>{const b=el('button',{textContent:text,className:'step chip',ariaPressed:String(on)});b.onclick=()=>{go();localStorage.setItem(PICK,JSON.stringify([...picked]));show(tab,true)};return b};
 const on=names.filter(k=>picked.has(k));
 return el('div',{className:'row',role:'group',ariaLabel:'Джерела'},chip('Усі джерела',!on.length,()=>picked=new Set()),...names.map(k=>chip(`${k} (${n[k]||0})`,picked.has(k),()=>picked.has(k)?picked.delete(k):picked.add(k))))}
-const list=(all,intro)=>{const v=el('div',{className:'cards'},el('p',{textContent:intro}),filters(all)),known=new Set(all.flatMap(places).concat(FIRST.slice(0,3))),on=[...picked].filter(k=>known.has(k)),items=on.length?all.filter(l=>places(l).some(k=>on.includes(k))):all;
-if(!items.length)v.append(el('p',{className:'mute',textContent:'За вибраними джерелами зараз нікого немає.'}));
-items.forEach((l,i)=>{if(i===0||i===TOP)v.append(el('h2',{textContent:i?'Далі за списком':'Почати з цих'}));v.append(card(l))});return v};
+const list=(all,intro)=>{const cold=tab==='cold',v=el('div',{className:'cards'},el('p',{textContent:intro}),el('div',{className:'filters wide'},marketRow(),cold?null:termRow(),filters(all))),known=new Set(all.flatMap(places).concat(FIRST.slice(0,3))),on=[...picked].filter(k=>known.has(k)),items=on.length?all.filter(l=>places(l).some(k=>on.includes(k))):all;
+if(!items.length){v.append(el('p',{className:'mute',textContent:'За вибраними умовами тут нікого немає. Приберіть частину фільтрів або змініть слово в пошуку.'}));
+if(dir!==ALL&&D.directions.length>1){const b=el('button',{textContent:'Шукати в усіх напрямах'});b.onclick=()=>turn(ALL);v.append(b)}}
+items.slice(0,limit).forEach((l,i)=>{if(i===0||i===TOP)v.append(el('h2',{textContent:i?'Далі за списком':'Почати з цих'}));v.append(card(l))});const rest=more(items.length);if(rest)v.append(rest);return v};
 const texts=()=>{const v=el('div',{className:'cards'},el('p',{textContent:'Відповіді, коли клієнт уже написав. Слова у фігурних дужках замінити своїми.'}));
-[['Відповіді',D.replies],['Нагадування',D.remind],['Відповіді англійською',D.enReplies]].forEach(([h,o])=>{v.append(el('h2',{textContent:h}));
+const T=dirInfo().texts||D;[['Відповіді',T.replies],['Нагадування',T.remind],['Відповіді англійською',T.enReplies]].filter(x=>x[1]).forEach(([h,o])=>{v.append(el('h2',{textContent:h}));
 Object.entries(o).forEach(([k,val])=>{const c=el('div',{className:'card'},el('h3',{textContent:k}));[val].flat().forEach(t=>{const b=el('button',{textContent:'Копіювати текст'});const s=fill(t);b.onclick=()=>copy(s,b);c.append(el('div',{className:'msg',textContent:s}),b)});v.append(c)})});
-v.append(el('h2',{textContent:'Що запитати в клієнта'}),el('ol',{},...D.brief.map(t=>el('li',{textContent:fill(t)}))));return v};
+v.append(el('h2',{textContent:'Що запитати в клієнта'}),el('ol',{},...(T.brief||[]).map(t=>el('li',{textContent:fill(t)}))));return v};
 function about(){const v=el('div',{},el('p',{textContent:'Ці дані підставляються в усі готові тексти. Вони зберігаються лише в цьому браузері.'}));
 const field=(k,label,hint)=>{const i=el('input',{value:me[k]||'',placeholder:hint});return [i,el('label',{},el('span',{textContent:label}),i)]};
 const [name,a]=field('name','Ім\'я','Олена'),[nameEn,b]=field('nameEn','Ім\'я англійською','Olena'),[exp,c]=field('exp','Досвід одним реченням, якщо хочете','Веду сторінки кав\'ярень'),[expEn,d]=field('expEn','Те саме англійською','I run pages for coffee shops');
@@ -161,8 +191,8 @@ const sex=el('select',{},el('option',{value:'',textContent:'жіночий: «п
 const ok=el('p',{className:'why',role:'status'}),form=el('form',{className:'card about'},a,b,el('label',{},el('span',{textContent:'Рід у текстах'}),sex),c,d,el('button',{textContent:'Зберегти'}),ok);
 form.onsubmit=e=>{e.preventDefault();me={name:name.value.trim(),nameEn:nameEn.value.trim(),male:sex.value==='1',exp:exp.value.trim(),expEn:expEn.value.trim()};try{localStorage.setItem(ME,JSON.stringify(me));ok.textContent='Збережено. Тексти вже з вашими даними.'}catch{ok.textContent='Браузер не дозволив зберегти: дані діють до закриття сторінки.'}};
 v.append(form);return v}
+/*links*/
 // Посилання на пошук самих сайтів: їх відкриває людина, ми звідти нічого не збираємо.
-const WORDS='smm-leads-words';
 const to=(base,params)=>base+'?'+new URLSearchParams(params);
 const google=q=>to('https://www.google.com/search',{q,tbs:'qdr:w'});
 const SEARCH=(ua,en)=>[
@@ -170,20 +200,30 @@ const SEARCH=(ua,en)=>[
 ['Соцмережі',[['Threads: «шукаю»',to('https://www.threads.com/search',{q:'шукаю '+ua})],['Threads: «потрібен»',to('https://www.threads.com/search',{q:'потрібен '+ua})],['Threads англійською',to('https://www.threads.com/search',{q:'looking for '+en})],['Facebook',to('https://www.facebook.com/search/posts',{q:'шукаю '+ua})]]],
 ['Вакансії',[['Work.ua','https://www.work.ua/jobs-'+encodeURIComponent(ua).replaceAll('%20','+')+'/'],['robota.ua','https://robota.ua/zapros/'+encodeURIComponent(ua.replaceAll(' ','-'))+'/ukraine'],['DOU',to('https://jobs.dou.ua/vacancies/',{search:ua})],['LinkedIn, Україна',to('https://www.linkedin.com/jobs/search/',{keywords:en,location:'Ukraine',f_TPR:'r604800'})]]],
 ['Google, лише за останній тиждень',[['Threads',google('site:threads.com "шукаю '+ua+'" OR "потрібен '+ua+'"')],['Facebook',google('site:facebook.com "шукаю '+ua+'" OR "потрібен '+ua+'"')],['Telegram',google('site:t.me "шукаю '+ua+'" OR "потрібен '+ua+'"')],['Усі сайти',google('"шукаємо '+ua+'" OR "потрібен '+ua+'" -резюме -курси')],['Reddit англійською',google('site:reddit.com intitle:hiring "'+en+'"')]]]];
-function find(){let words={ua:'smm',en:'social media manager'};try{words={...words,...JSON.parse(localStorage.getItem(WORDS)||'{}')}}catch{}
+/*endlinks*/
+// Слова за замовчуванням дає напрям (searchWords), а змінені людиною памʼятаємо для кожного напряму окремо.
+const WORDS='smm-leads-words';
+function find(){let saved={};try{saved=JSON.parse(localStorage.getItem(WORDS)||'{}')||{}}catch{}if(typeof saved.ua==='string')saved={smm:saved};
+const base=D.directions.find(d=>d.id===dir)?.searchWords||(dir==='smm'?{ua:'smm',en:'social media manager'}:{ua:'фрілансер',en:'freelancer'}),words={...base,...saved[dir]};
 const v=el('div',{className:'cards'},el('p',{textContent:'Введіть, що шукаєте, і відкрийте пошук на потрібному сайті. На біржах для відповіді потрібен ваш акаунт.'}));
-const ua=el('input',{value:words.ua,placeholder:'smm, монтажер, дизайнер'}),en=el('input',{value:words.en,placeholder:'video editor'}),out=el('div',{className:'cards wide'});
-const draw=()=>{const a=ua.value.trim()||'smm',b=en.value.trim()||a;try{localStorage.setItem(WORDS,JSON.stringify({ua:a,en:b}))}catch{}
+const ua=el('input',{id:'word-ua',value:words.ua,placeholder:'smm, монтажер, дизайнер'}),en=el('input',{id:'word-en',value:words.en,placeholder:'video editor'}),out=el('div',{className:'cards wide'});
+const plain=t=>t.replace(/["“”«»]/g,' ').replace(/\s+/g,' ').trim();
+const draw=()=>{const a=plain(ua.value)||base.ua,b=plain(en.value)||(plain(ua.value)?a:base.en);
 out.replaceChildren(...SEARCH(a,b).map(([title,links])=>el('div',{className:'card'},el('h3',{textContent:title}),el('div',{className:'row links'},...links.map(([t,u])=>link(u,t))))))};
-ua.oninput=en.oninput=draw;const form=el('form',{className:'card about wide'},el('label',{},el('span',{textContent:'Кого шукають, українською'}),ua),el('label',{},el('span',{textContent:'Те саме англійською'}),en));
+ua.oninput=en.oninput=()=>{saved[dir]={ua:ua.value,en:en.value};if(!ua.value.trim()&&!en.value.trim())delete saved[dir];try{localStorage.setItem(WORDS,JSON.stringify(saved))}catch{}draw()};
+const form=el('form',{className:'card about wide'},el('label',{},el('span',{textContent:'Кого шукають, українською'}),ua),el('label',{},el('span',{textContent:'Те саме англійською'}),en));
 form.onsubmit=e=>e.preventDefault();draw();v.append(form,out);return v}
-const tabs=()=>[['mine',`Мої клієнти (${sets.mine.length})`,mine],['ua',`Шукають зараз (${sets.ua.length})`,()=>list(sets.ua,'Ці люди й компанії самі написали, що їм потрібен SMM. Угорі ті, кому можна написати напряму в Instagram, Threads або Telegram.')],
-['en',`Іноземні (${sets.en.length})`,()=>list(sets.en,'Запити англійською. На біржах для відповіді потрібен акаунт.')],
-['cold',`Можна запропонувати (${sets.cold.length})`,()=>{const v=list(sets.cold,'Вони SMM не шукали, але мають рекламу, щойно відкрилися або є в каталозі малого бізнесу. Угорі ті, кому можна написати напряму і кому SMM потрібен зараз. Не більше 5 повідомлень на день, кожне трохи змінювати.');v.firstChild.after(addOwn());return v}],
-['find','Шукати самому',find],['texts','Відповіді клієнтам',texts],['me','Мої дані',about],['trash',`Видалені (${sets.gone.length})`,trash]];
-function sub(){const n=k=>D.leads.filter(l=>state(l)===k).length;document.getElementById('sub').textContent=`Оновлено ${new Date(D.updated).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Нових для перегляду ${n('new')}, написано ${n('wrote')}, відповіли ${n('replied')}, клієнтів ${n('client')}.${D.until?` Доступ діє до ${new Date(D.until).toLocaleDateString('uk-UA')}.`:''}`}
-function redraw(){sets=split();TABS=tabs();sub();show(tab,true)}
-function show(id,stay){tab=id;document.getElementById('tabs').replaceChildren(...TABS.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',ariaSelected:String(k===id)});b.onclick=()=>show(k);return b}));
+const tabs=()=>{const d=dirInfo(),smm=dir==='smm';return [['mine',`Мої клієнти (${sets.mine.length})`,mine],['ua',`Шукають зараз (${sets.ua.length})`,()=>list(sets.ua,smm?'Ці люди й компанії самі написали, що їм потрібен SMM. Угорі ті, кому можна написати напряму в Instagram, Threads або Telegram.':'Ці люди й компанії самі написали, що шукають виконавця або працівника. Угорі ті, кому можна написати напряму.')],
+['en',`Іншими мовами (${sets.en.length})`,()=>list(sets.en,'Запити англійською та іншими мовами. На біржах для відповіді потрібен акаунт.')],
+d.cold&&['cold',`Можна запропонувати (${sets.cold.length})`,()=>{const v=list(sets.cold,'Вони SMM не шукали, але мають рекламу, щойно відкрилися або є в каталозі малого бізнесу. Угорі ті, кому можна написати напряму і кому SMM потрібен зараз. Не більше 5 повідомлень на день, кожне трохи змінювати.');v.firstChild.after(addOwn());return v}],
+['find','Шукати самому',find],(smm||d.texts)&&['texts','Відповіді клієнтам',texts],['me','Мої дані',about],['trash',`Видалені (${sets.gone.length})`,trash]].filter(Boolean)};
+function sub(){const count={};D.leads.filter(inDir).forEach(l=>count[state(l)]=(count[state(l)]||0)+1);const n=k=>count[k]||0;document.getElementById('sub').textContent=`Оновлено ${new Date(D.updated).toLocaleString('uk-UA',{day:'numeric',month:'long',hour:'2-digit',minute:'2-digit'})}. Нових для перегляду ${n('new')}, написано ${n('wrote')}, відповіли ${n('replied')}, клієнтів ${n('client')}.${D.until?` Доступ діє до ${new Date(D.until).toLocaleDateString('uk-UA')}.`:''}`}
+function heading(){const d=dirInfo();$('tag').textContent=d.short||d.name;$('head').textContent=d.title||d.name;document.title=`${d.title||d.name} · Shukario`;
+const s=$('dir'),want=[...D.directions.map(d=>[d.id,d.name]),[ALL,'Усі напрями']];$('dirs').hidden=D.directions.length<2;$('pick').hidden=false;
+if(s.options.length!==want.length||want.some(([k,t],i)=>s.options[i].value!==k||s.options[i].text!==t))s.replaceChildren(...want.map(([value,textContent])=>el('option',{value,textContent})));s.value=dir}
+function turn(id){dir=id;remember(DIR,id);if(inPath()&&NAMES[id])history.replaceState(null,'','../'+id+'/');picked=new Set();remember(PICK,'[]');limit=STEP;redraw()}
+function redraw(){D.directions||=[{id:'smm',name:'SMM і таргет',short:'SMM',title:'Клієнти для SMM',cold:true}];if(dir!==ALL&&!D.directions.some(d=>d.id===dir))dir=D.directions[0]?.id||ALL;sets=split();TABS=tabs();if(!TABS.some(t=>t[0]===tab))tab='ua';heading();sub();show(tab,true)}
+function show(id,stay){if(!stay)limit=STEP;tab=id;document.getElementById('tabs').replaceChildren(...TABS.map(([k,t])=>{const b=el('button',{textContent:t,role:'tab',ariaSelected:String(k===id)});b.onclick=()=>show(k);return b}));
 document.getElementById('view').replaceChildren(TABS.find(t=>t[0]===id)[2]());if(!stay)scrollTo(0,0)}
 const $=id=>document.getElementById(id),b64=t=>Uint8Array.from(atob(t),c=>c.charCodeAt(0)),PASS='smm-leads-access';
 // Коли на цьому пристрої вперше увійшли під кожним логіном.
@@ -199,7 +239,9 @@ if(days){let starts={};try{starts=JSON.parse(localStorage.getItem(STARTS)||'{}')
 if(!starts[id]){starts[id]=new Date().toISOString();localStorage.setItem(STARTS,JSON.stringify(starts))}
 until=new Date(Math.min(Date.parse(last),Date.parse(starts[id])+days*864e5)).toISOString()}
 if(until&&Date.parse(until)<Date.now())throw 'ended';
-return {...await ask(await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']),box),until,me:owner}}
+const inner=await crypto.subtle.importKey('raw',b64(key),'AES-GCM',false,['decrypt']);let list;
+if(box.zip){const raw=await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(box.iv)},inner,b64(box.data));list=JSON.parse(await new Response(new Blob([raw]).stream().pipeThrough(new DecompressionStream('gzip'))).text())}else list=await ask(inner,box);
+return {...list,until,me:owner}}
 const ENDED='Термін доступу завершився. Щоб оформити підписку, зверніться до адміністратора.',WRONG='Неправильний логін або пароль. Перевірте, чи немає зайвих символів, і спробуйте ще раз.',GONE='Доступ завершився або змінився. Увійдіть ще раз або зверніться до адміністратора.';
 const FIELDS={login:'Введіть логін',password:'Введіть пароль'};
 function invalid(id,hint=''){$(id).setAttribute('aria-invalid','true');$(id+'-hint').textContent=hint}
@@ -229,6 +271,8 @@ $('eye').onclick=()=>{const shown=$('password').type==='text';$('password').type
 Object.keys(FIELDS).forEach(id=>$(id).oninput=()=>{const both=$('error').className==='bad';if(both){$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid)}else valid(id)});
 // Позначки й нотатки лишаються в браузері, прибираємо лише вхід.
 function logout(){forget();lock();$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(id=>{$(id).value='';valid(id)});scrollTo(0,0)}
+$('dir').onchange=e=>turn(e.target.value);
+let typing;$('find').oninput=e=>{clearTimeout(typing);typing=setTimeout(()=>{query=e.target.value;limit=STEP;if(!['ua','en','cold','mine','trash'].includes(tab))tab='ua';if(D)redraw()},180)};
 $('out').onclick=()=>{logout();$('login').focus()};
 // Вихід в одній вкладці закриває й інші.
 addEventListener('storage',e=>{if(e.key===PASS&&!e.newValue&&D&&!saved())logout()});
@@ -240,5 +284,5 @@ document.querySelector('#lock form').onsubmit=async e=>{e.preventDefault();const
 $('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid);const empty=Object.keys(FIELDS).filter(id=>!pass[id]);if(empty.length){empty.forEach(id=>invalid(id,FIELDS[id]));$(empty[0]).focus();return}
 document.activeElement?.blur();busy(true);
 try{if(!box)await loading;if(!box)await refresh();if(box)await unlock(pass,true)}finally{busy(false)}};
-receive().then(()=>{restore();if(saved())$('sub').textContent='Завантажуємо список…';else locked(true);if(moved)$('error').textContent='Позначки й нотатки перенесено зі старої адреси.';return loading=refresh()});setInterval(refresh,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
+receive().then(()=>{restore();document.querySelectorAll('.tag').forEach(t=>t.textContent=NAMES[dir]||'SMM');if(dir!=='smm'){$('head').textContent=NAMES[dir]||'Shukario';document.title=(NAMES[dir]||'Заявки')+' · Shukario'}if(saved())$('sub').textContent='Завантажуємо список…';else locked(true);if(moved)$('error').textContent='Позначки й нотатки перенесено зі старої адреси.';return loading=refresh()});setInterval(refresh,6e5);document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh()});
 </script></body></html>
