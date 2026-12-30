@@ -188,7 +188,7 @@ const STARTS='smm-leads-starts';let box=null;
 const DATA=location.hostname==='localhost'?'members.json':'https://rostyslavkuzmych2.github.io/smm-leads/members.json';
 const text=t=>new TextEncoder().encode(t),ask=async(key,box)=>JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:b64(box.iv)},key,b64(box.data))));
 // Пароль відкриває лише власну копію ключа, а ключ відкриває список.
-async function decrypt(box,{login,password}){const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',text('smm-leads:'+login)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24),mine=box.members[id];if(!mine)throw 0;
+async function decrypt(box,{login,password}){const id=[...new Uint8Array(await crypto.subtle.digest('SHA-256',text('smm-leads:'+login)))].map(b=>b.toString(16).padStart(2,'0')).join('').slice(0,24),mine=box.members[id];if(!mine)throw 'login';
 const base=await crypto.subtle.importKey('raw',text(password),'PBKDF2',false,['deriveKey']);
 const own=await crypto.subtle.deriveKey({name:'PBKDF2',hash:'SHA-256',salt:b64(mine.salt),iterations:box.iterations},base,{name:'AES-GCM',length:256},false,['decrypt']);
 const {key,until:last,days}=await ask(own,mine);let until=last;
@@ -215,7 +215,10 @@ catch{$('error').textContent='Не вдалося завантажити спи�
 if(!moved&&(D||!box))$('error').textContent='';if(D?.until&&Date.parse(D.until)<Date.now()){lock();box=next;fail(ENDED);forget();return}
 if(box&&box.iv===next.iv)return;box=next;const pass=saved();if(pass)await unlock(pass)}
 async function unlock(pass,typed){let data;try{data=await decrypt(box,pass).catch(e=>{const fixed={login:clean(pass.login),password:clean(pass.password).replace(/^(\w{4})(\w{4})(\w{4})$/,'$1-$2-$3')};
-if(!typed||e==='ended'||fixed.login===pass.login&&fixed.password===pass.password)throw e;return decrypt(box,fixed).then(d=>{Object.assign(pass,fixed);return d})})}catch(e){if(!typed&&!saved())return;forget();lock();if(e==='ended')fail(ENDED);else if(typed){fail(WRONG,Object.keys(FIELDS));$('password').focus();$('password').select()}else fail(GONE);return}
+if(!typed||e==='ended'||fixed.login===pass.login&&fixed.password===pass.password)throw e;return decrypt(box,fixed).then(d=>{Object.assign(pass,fixed);return d})})}catch(e){if(!typed&&!saved())return;forget();lock();if(e==='ended')fail(ENDED);else if(typed){// Причини різні, тож кажемо, що саме не так: інакше з телефона цього не зрозуміти.
+if(e==='login'){fail(`Логіна «${pass.login}» немає. Перевірте кожну літеру.`,['login']);$('login').focus()}
+else if(e?.name==='OperationError'){fail(`Логін правильний, а пароль ні. Введено символів: ${pass.password.length}.`,['password']);$('password').focus();$('password').select()}
+else fail('Браузер не зміг відкрити список. Спробуйте в Chrome або Safari. Помилка: '+(e?.name||e))}else fail(GONE);return}
 if(!typed&&!saved())return;const first=!D&&!me.name;if(typed){forget();($('remember').checked?localStorage:sessionStorage).setItem(PASS,JSON.stringify(pass))}$('error').textContent='';$('error').className='';Object.keys(FIELDS).forEach(valid);locked(false);D=data;
 const urls=new Set(D.leads.map(l=>l.url));Object.values(mem).forEach(m=>{if(m.lead&&!urls.has(m.lead.url))D.leads.push(m.lead)});
 if(first)tab='me';if(!/^(TEXTAREA|INPUT|SELECT)$/.test(document.activeElement?.tagName)||first)redraw()}
